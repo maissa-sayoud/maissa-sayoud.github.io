@@ -222,7 +222,7 @@ function ap(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TE
 function sl(l){lang=l;rt.lang=l;rt.dir=l=='ar'?'rtl':'ltr';document.title=TT[l];document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));ap();ci=0;del=false;if(rm)ty.textContent=tr(R[ri]);try{localStorage.setItem('lg',l)}catch(e){}}
 document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>sl(b.dataset.l));
 // typewriter
-const R=["Ingénieure en intelligence artificielle","Data mining & machine learning","NLP et vision par ordinateur","Systèmes intelligents"],ty=$("#ty");
+const R=["Master en intelligence artificielle","Data mining & machine learning","NLP et vision par ordinateur","Systèmes intelligents"],ty=$("#ty");
 let ri=0,ci=0,del=false;(function tick(){const w=tr(R[ri]);if(rm){ty.textContent=w;return}ty.textContent=w.slice(0,ci);if(!del&&ci==w.length){del=true;return setTimeout(tick,1800)}if(del&&ci==0){del=false;ri=(ri+1)%R.length}ci+=del?-1:1;setTimeout(tick,del?28:60)})();
 // theme
 const rt=document.documentElement;let cc={};
