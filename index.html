@@ -238,7 +238,7 @@ for(let i=0;i<N.length;i++){const a=N[i];cx.fillStyle=cc.p;cx.globalAlpha=.7;cx.
 const dm=Math.hypot(a.x-m.x,a.y-m.y);if(dm<170){cx.globalAlpha=(1-dm/170)*.7;cx.strokeStyle=cc.p;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(m.x,m.y);cx.stroke()}}
 cx.globalAlpha=1;if(!rm)requestAnimationFrame(dr)}
 dr();
-$("#em").onclick=e=>{const a=document.createElement("a"),m=["maissa.sayoud","gmail.com"].join("@");a.className="btn pri";a.href="mailto:"+m;a.textContent=m;e.currentTarget.replaceWith(a);a.focus()};
+$("#em").onclick=e=>{const a=document.createElement("a"),m=["maissa.sayoud.office","gmail.com"].join("@");a.className="btn pri";a.href="mailto:"+m;a.textContent=m;e.currentTarget.replaceWith(a);a.focus()};
 {let q=null;try{q=localStorage.getItem('lg')}catch(e){}const n=(navigator.language||'').slice(0,2);sl(['fr','en','ar'].includes(q)?q:n=='ar'?'ar':n=='en'?'en':'fr')}
 let dl=null;try{claude.use("downloads").then(x=>dl=x,()=>{})}catch(e){}
 document.querySelectorAll("[data-cv]").forEach(a=>a.onclick=async e=>{if(!dl)return;e.preventDefault();try{const b=await(await fetch(a.getAttribute("href"))).blob();await dl.save({filename:"CV_Maissa_Sayoud.pdf",data:b})}catch(x){}});
