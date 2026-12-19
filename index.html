@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Maissa Sayoud – Portfolio IA & Data Mining</title>
+<meta name="claude:search" content="Portfolio personnel d’une ingénieure en intelligence artificielle et data mining (Master en Systèmes Informatiques Intelligents, USTHB). Présente ses projets de machine learning, NLP, vision par ordinateur et systèmes multi-agents, son parcours et ses contacts. Fond sombre ou clair avec réseau neuronal animé, cartes de projets filtrables.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;700&display=swap">
+<style>
+:root{--bg:#0b0a16;--fg:#ece9f8;--mut:#a29eb9;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);--p:#a66bff;--p2:#58dcff;--navy:#1f2a6b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f3fc;--fg:#1a1433;--mut:#5b5476;--card:rgba(255,255,255,.75);--line:rgba(48,30,110,.16);--p:#7030a0;--p2:#0a7ea4;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f6f3fc;--fg:#1a1433;--mut:#5b5476;--card:rgba(255,255,255,.75);--line:rgba(48,30,110,.16);--p:#7030a0;--p2:#0a7ea4;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0b0a16;--fg:#ece9f8;--mut:#a29eb9;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);--p:#a66bff;--p2:#58dcff;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.65 "Space Grotesk",system-ui,sans-serif;overflow-x:hidden}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer,nav{position:relative;z-index:1}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--p2);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 5vw 10px;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+nav b{font-family:Fraunces,Georgia,serif;font-size:1.2rem}
+nav div{display:flex;gap:1.2rem;align-items:center}
+nav a{text-decoration:none;color:var(--mut);font-size:.9rem;transition:color .2s}
+nav a:hover{color:var(--fg)}
+@media(max-width:700px){nav a.h{display:none}}
+button{font:inherit;color:inherit;cursor:pointer}
+#th{background:var(--card);border:1px solid var(--line);border-radius:50%;width:34px;height:34px}
+section{max-width:1080px;margin:auto;padding:96px 5vw 30px}
+h2{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 .3em;letter-spacing:-.01em}
+h2::after{content:"";display:block;height:3px;width:64px;margin-top:10px;background:linear-gradient(90deg,var(--p),var(--p2));border-radius:3px}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:110px}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(3rem,11vw,7.5rem);line-height:.95;margin:.1em 0;letter-spacing:-.03em}
+.hero h1 span{display:inline-block;padding:0 .04em .2em;margin-bottom:-.2em;background:linear-gradient(100deg,var(--fg) 30%,var(--p) 60%,var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sh 7s ease-in-out infinite alternate}
+@keyframes sh{to{background-position:100% 0}}
+.role{font-size:clamp(1.05rem,2.4vw,1.5rem);color:var(--mut);min-height:2.2em}
+#ty{color:var(--p2)}
+.cur{display:inline-block;width:2px;height:1.1em;background:var(--p2);margin-inline-start:3px;vertical-align:-3px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0}
+.btn{padding:.75rem 1.4rem;border-radius:999px;border:1px solid var(--line);text-decoration:none;background:var(--card);transition:transform .2s,box-shadow .2s}
+.btn.pri{background:linear-gradient(100deg,var(--p),var(--navy));border-color:transparent;color:#fff}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px -10px var(--p)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.2rem;margin-top:2rem;max-width:900px}
+.stat{border-inline-start:2px solid var(--p);padding-inline-start:.9rem}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.55rem;line-height:1.15;margin-bottom:.2rem}
+.stat small{color:var(--mut)}
+.about{display:grid;gap:2rem;grid-template-columns:1.4fr 1fr;align-items:start}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.about p{max-width:62ch;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.3rem;backdrop-filter:blur(8px)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{padding:.28rem .75rem;border-radius:999px;border:1px solid var(--line);font-size:.85rem;background:var(--card);transition:background .2s,border-color .2s}
+.chip:hover{border-color:var(--p);background:color-mix(in srgb,var(--p) 18%,transparent)}
+.sk h3{margin:1.2rem 0 .5rem;font-size:.95rem;color:var(--p2);font-weight:500}
+.tl{position:relative;margin-inline-start:8px;padding-inline-start:28px;border-inline-start:2px solid var(--line)}
+.tl .it{position:relative;margin-bottom:1.6rem}
+.tl .it::before{content:"";position:absolute;inset-inline-start:-37px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--p);box-shadow:0 0 0 0 var(--p);animation:pu 2.6s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 12px transparent}}
+.tl time{color:var(--p2);font-size:.85rem}
+.tl h3{margin:.1rem 0;font-size:1.1rem}
+.tl p{margin:.2rem 0;color:var(--mut);max-width:68ch}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 1.4rem}
+.filters button{padding:.4rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--card);transition:all .2s}
+.filters button[aria-pressed="true"]{background:var(--p);border-color:var(--p);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.1rem}
+.pj{position:relative;overflow:hidden;transition:transform .15s ease-out,border-color .25s;transform-style:preserve-3d}
+.pj::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--p) 28%,transparent),transparent 70%);opacity:0;transition:opacity .3s}
+.pj:hover{border-color:var(--p)}
+.pj:hover::before{opacity:1}
+.pj>*{position:relative}
+.pj h3{margin:.2rem 0 .5rem;font-size:1.08rem;line-height:1.3}
+.pj p{margin:0 0 .9rem;color:var(--mut);font-size:.92rem}
+.tag{font-size:.78rem;color:var(--p2)}
+.pj.hide{display:none}
+.pj.in{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
+.conf{border-image:linear-gradient(100deg,var(--p),var(--p2)) 1;border-width:2px;border-style:solid;border-radius:0;padding:1.6rem}
+.conf h3{font-family:Fraunces,Georgia,serif;font-size:1.4rem;margin:.2rem 0}
+.two{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+.big{font-family:Fraunces,Georgia,serif;font-size:clamp(1.6rem,4vw,2.8rem);line-height:1.2}
+footer{text-align:center;color:var(--mut);padding:50px 5vw 40px;font-size:.85rem}
+html[lang="ar"] *{font-family:Cairo,system-ui,sans-serif;letter-spacing:0!important}
+html[lang="ar"] .hero h1{line-height:1.15}
+.ul{margin:0;padding-inline-start:1.2rem;color:var(--mut)}.ul li{margin-bottom:.6rem}.ul li::marker{color:var(--p)}
+.lg{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px}
+.lg button{border:0;background:none;padding:.15rem .65rem;border-radius:999px;font-size:.8rem}
+.lg button[aria-pressed="true"]{background:var(--p);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav><b>M. Sayoud</b><div><a class="h" href="#apropos">Profil</a><a class="h" href="#parcours">Parcours</a><a href="#projets">Projets</a><a class="h" href="#contact">Contact</a><div class="lg" role="group" aria-label="Langue"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><button type="button" data-l="ar">AR</button></div><button id="th" aria-label="Changer de thème">◐</button></div></nav>
+<main>
+<section class="hero">
+  <p class="role">Bonjour, je suis</p>
+  <h1><span>Maissa</span><br><span>Sayoud</span></h1>
+  <p class="role"><span id="ty"></span><span class="cur"></span></p>
+  <div class="btns"><a class="btn pri" href="#projets">Voir mes projets</a><a class="btn" href="#contact">Me contacter</a><a class="btn" data-cv href="CV_Maissa_Sayoud.pdf" target="_blank" rel="noopener">Exporter mon CV</a></div>
+  <div class="stats">
+    <div class="stat"><b>NLP</b><small>Classification de texte, analyse de sentiments, recherche d’information</small></div>
+    <div class="stat"><b>Data science</b><small>Data mining, ML, DL, clustering</small></div>
+    <div class="stat"><b>Vision par ordinateur</b><small>OpenCV, détection, triangulation</small></div>
+    <div class="stat"><b>Traitement du signal</b><small>Parole</small></div>
+  </div>
+</section>
+
+<section id="apropos">
+  <h2>Profil</h2>
+  <div class="about">
+    <div class="rv">
+      <p>Titulaire d’un Master en Systèmes Informatiques Intelligents de l’USTHB (mention Très Bien), je conçois des systèmes intelligents à la croisée de l’intelligence artificielle, de la fouille de données, du traitement du signal, du NLP et de la vision par ordinateur.</p>
+      <p>Ma base en mathématiques et en algorithmique me sert à résoudre des problèmes complexes avec rigueur, de la modélisation prédictive à la communication technique.</p>
+      <p>Langues : arabe (maternelle), français et anglais (courants).</p>
+    </div>
+    <div class="card sk rv">
+      <h3 style="margin-top:0">Langages</h3><div class="chips"><span class="chip">C</span><span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">PHP</span><span class="chip">HTML</span><span class="chip">Assembleur 8086</span><span class="chip">UML</span></div>
+      <h3>IA & données</h3><div class="chips"><span class="chip">Machine Learning</span><span class="chip">Deep Learning</span><span class="chip">Data Mining</span><span class="chip">Signal processing</span><span class="chip">NLP</span><span class="chip">Information Retrieval</span><span class="chip">Systèmes multi-agents</span><span class="chip">Scikit-learn</span><span class="chip">OpenCV</span></div>
+      <h3>Outils</h3><div class="chips"><span class="chip">Linux (Ubuntu)</span><span class="chip">Flex & Bison</span><span class="chip">LaTeX</span><span class="chip">Microsoft Office</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <h2>Parcours</h2>
+  <div class="tl">
+    <div class="it rv"><time>2025</time><h3>Master en Systèmes Informatiques Intelligents</h3><p>USTHB, Alger. Mention Très Bien, moyenne 17/20. Projet : découverte causale et multimodale par deep learning en santé.</p></div>
+    <div class="it rv"><time>11/2025 – 04/2026</time><h3>Instructrice en programmation C</h3><p>Algorithmique, fondamentaux de la programmation, gestion mémoire et résolution de problèmes.</p></div>
+    <div class="it rv"><time>09/2025 – 12/2025</time><h3>Instructrice en langage machine & Assembleur (8086)</h3><p>Enseignement de la programmation bas niveau.</p></div>
+    <div class="it rv"><time>2023</time><h3>Licence en Mathématiques et Informatique</h3><p>USTHB, Alger. Projet : commande géométrique d’un robot manipulateur par réseaux de neurones artificiels.</p></div>
+  </div>
+  <div class="conf rv" style="margin-top:2.4rem">
+    <time class="tag">13/12/2026 · Istanbul, Turquie</time>
+    <h3>Conférence ICEET 2026 (IEEE)</h3>
+    <p style="margin:0;color:var(--mut)">Présentation du projet de découverte causale et multimodale par deep learning en santé, lors de la 12th International Conference on Engineering and Emerging Technologies.</p>
+  </div>
+</section>
+
+<section id="projets">
+  <h2>Projets</h2>
+  <div class="filters" id="fl" role="group" aria-label="Filtrer les projets"></div>
+  <div class="grid" id="gr"></div>
+</section>
+
+<section id="engagement">
+  <h2>Engagements</h2>
+  <div class="two">
+    <div class="card rv"><h3 style="margin:0 0 .4rem">Affiliations</h3><ul class="ul"><li>CIRPA – Association canadienne de planification et de recherche institutionnelles (Canada)</li><li>International Computing Institute for Quran and Islamic Sciences (États-Unis), dédié à l’alliance des sciences coraniques et des technologies informatiques</li></ul></div>
+    <div class="card rv"><h3 style="margin:0 0 .4rem">Bénévolat</h3><p style="margin:0;color:var(--mut)">Accompagnement pédagogique en mathématiques et en informatique, du scolaire à l’universitaire, et co-encadrement de projets de fin d’études.</p></div>
+  </div>
+</section>
+
+<section id="contact" style="padding-bottom:60px">
+  <h2>Contact</h2>
+  <p class="big rv">Un projet en IA ou en data ?<br>Parlons-en.</p>
+  <div class="btns rv"><button class="btn pri" id="em" type="button">Afficher mon email</button><a class="btn" href="https://linkedin.com/in/mai-sayoud" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/maissa-sayoud" target="_blank" rel="noopener">GitHub</a><a class="btn" data-cv href="CV_Maissa_Sayoud.pdf" target="_blank" rel="noopener">Exporter mon CV</a></div>
+  <p style="color:var(--mut)">Alger, Algérie</p>
+</section>
+</main>
+<footer>© 2026 Maissa Sayoud</footer>
+
+<script>
+const P=[
+["ml dm","Prévision de la température et climat en Algérie","ERA5-Land, 2015 à aujourd’hui. Pipeline complet : analyse exploratoire, feature engineering, classification du mois suivant (KNN, SVM, Random Forest, AdaBoost) et clustering annuel (K-Means, DBSCAN, AGNES, AutoEncoder).",["ERA5-Land","Scikit-learn","Clustering"]],
+["dl ml sig","PFE Master : découverte causale multimodale en santé","Caractéristiques de toux, respiration, parole et données cliniques ; classification ML et DL, fusion multimodale et analyse statistique de causalité. Présenté à l’ICEET 2026 (IEEE).",["Deep Learning","Multimodal","Causalité"]],
+["ri nlp","Évaluation de systèmes de recherche d’information","Benchmark MEDLINE : 1 033 documents, 11 modèles (vectoriel, LSI, BIR, BM25, modèles de langue), 30 requêtes évaluées (MAP, nDCG@20) et interface Streamlit.",["BM25","LSI","Streamlit"]],
+["ml dm","Prédiction des feux de forêt, Algérie et Tunisie","Données NASA, FAO et WorldClim, nettoyage, feature engineering, classification (from scratch et Scikit-learn) et clustering (K-Means, DBSCAN, CLARANS).",["Géodonnées","Clustering"]],
+["rob","PFE Licence : commande intelligente d’un robot","Modélisation d’un robot à 5 degrés de liberté ; le modèle géométrique inverse est remplacé par un réseau de neurones MLP.",["Robotique","MLP"]],
+["nlp ml","Analyse de sentiments sur 1,6 M de tweets","Préparation d’une base massive, feature engineering, entraînement et comparaison de plusieurs modèles de classification.",["NLP","Big data"]],
+["opt","Problème du sac à dos multiple (NP-difficile)","Algorithmes exacts (BFS, DFS, A*) contre métaheuristiques (génétique, BSO), comparés en temps, scalabilité et qualité. Interface JavaFX.",["A*","Métaheuristiques","JavaFX"]],
+["vision","Vision par ordinateur : détection et position","Projet d’équipe : étalonnage de caméra, détection d’objets et triangulation avec OpenCV pour une estimation de position précise.",["OpenCV","Triangulation"]],
+["sma","Système multi-agents : enchères et décision multicritère","Avec JADE : enchère vendeur-acheteurs, puis décision multicritère menée par un agent acheteur mobile qui migre entre conteneurs et plateformes.",["JADE","Agents mobiles"]],
+["bd","Gestion bancaire SQL et NoSQL","Base hybride : modélisation UML et relationnel-objet, SQL avancé et implémentation NoSQL orientée documents.",["UML","SQL","NoSQL"]]];
+const L={all:"Tous",ml:"Machine Learning",dl:"Deep Learning",dm:"Data mining",nlp:"NLP",ri:"Recherche d’information",vision:"Vision par ordinateur",sig:"Traitement du signal",rob:"Robotique",opt:"Optimisation",sma:"Systèmes multi-agents",bd:"Bases de données"};
+const $=s=>document.querySelector(s),gr=$("#gr"),fl=$("#fl");
+gr.innerHTML=P.map(p=>`<article class="card pj" data-t="${p[0]}"><span class="tag">${p[0].split(" ").map(k=>L[k]).join(" · ")}</span><h3>${p[1]}</h3><p>${p[2]}</p><div class="chips">${p[3].map(k=>`<span class="chip">${k}</span>`).join("")}</div></article>`).join("");
+fl.innerHTML=Object.keys(L).map(k=>`<button data-k="${k}" aria-pressed="${k=="all"}">${L[k]}</button>`).join("");
+fl.onclick=e=>{const k=e.target.dataset.k;if(!k)return;fl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===e.target));gr.querySelectorAll(".pj").forEach((c,i)=>{const s=k=="all"||c.dataset.t.split(" ").includes(k);c.classList.toggle("hide",!s);c.classList.remove("in");if(s){void c.offsetWidth;c.style.animationDelay=i*40+"ms";c.classList.add("in")}})};
+gr.querySelectorAll(".pj").forEach(c=>{c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");c.style.transform=`perspective(700px) rotateX(${(.5-y)*6}deg) rotateY(${(x-.5)*8}deg) translateY(-4px)`};c.onmouseleave=()=>c.style.transform=""});
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(n=>io.observe(n));
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+document.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,s=el.dataset.s||"",d=n%1?1:0,t0=performance.now();const f=t=>{const k=rm?1:Math.min(1,(t-t0)/1600),v=n*(1-Math.pow(1-k,3));el.textContent=v.toFixed(d).replace(".",",")+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+// i18n
+let lang='fr';const TT={fr:'Maissa Sayoud – Portfolio IA & Data Mining',en:'Maissa Sayoud – AI & Data Mining Portfolio',ar:'ميسة سعيود – معرض أعمال الذكاء الاصطناعي'};
+const M=[
+['maissa$','Maissa','ميسة'],['sayoud$','Sayoud','سعيود'],['m. sayoud$','M. Sayoud','م. سعيود'],['© 2026 maissa','© 2026 Maissa Sayoud','© 2026 ميسة سعيود'],
+['profil$','Profile','الملف الشخصي'],['parcours$','Background','المسار'],['projets$','Projects','المشاريع'],['contact$','Contact','تواصل'],
+['bonjour','Hello, I’m','مرحبًا، أنا'],['ingénieure en intel','AI engineer','مهندسة ذكاء اصطناعي'],['data mining &','Data mining & machine learning','التنقيب في البيانات والتعلم الآلي'],['nlp et vision','NLP and computer vision','معالجة اللغة الطبيعية والرؤية الحاسوبية'],['systèmes intelligents$','Intelligent systems','الأنظمة الذكية'],
+['voir mes projets','View my projects','عرض مشاريعي'],['me contacter','Contact me','تواصل معي'],['exporter mon cv','Export my CV','تصدير سيرتي الذاتية'],
+['nlp$','NLP','معالجة اللغة الطبيعية'],['classification de texte','Text classification, sentiment analysis, information retrieval','تصنيف النصوص، تحليل المشاعر، استرجاع المعلومات'],['data science$','Data science','علم البيانات'],['data mining, ml','Data mining, ML, DL, clustering','التنقيب في البيانات، التعلم الآلي، التعلم العميق، التجميع'],['vision par ordinateur$','Computer vision','الرؤية الحاسوبية'],['opencv, dét','OpenCV, detection, triangulation','OpenCV، الكشف، التثليث'],['traitement du signal$','Signal processing','معالجة الإشارات'],['parole$','Speech','الكلام'],
+['titulaire d','I hold a Master’s degree in Intelligent Computer Systems from USTHB (with honors, Très Bien). I design intelligent systems at the crossroads of AI, data mining, signal processing, NLP and computer vision.','حاصلة على ماستر في الأنظمة المعلوماتية الذكية من جامعة هواري بومدين USTHB بتقدير جيد جدًا. أصمّم أنظمة ذكية تجمع بين الذكاء الاصطناعي والتنقيب في البيانات ومعالجة الإشارات واللغة الطبيعية والرؤية الحاسوبية.'],
+['ma base en math','My background in mathematics and algorithmics helps me solve complex problems rigorously, from predictive modeling to technical communication.','تساعدني خلفيتي في الرياضيات والخوارزميات على حل المشكلات المعقدة بدقة، من النمذجة التنبؤية إلى التواصل التقني.'],
+['langues :','Languages: Arabic (native), French and English (fluent).','اللغات: العربية (الأم)، الفرنسية والإنجليزية (بطلاقة).'],
+['langages$','Languages','اللغات البرمجية'],['ia & données$','AI & data','الذكاء الاصطناعي والبيانات'],['outils$','Tools','الأدوات'],['assembleur 8086','8086 Assembly','لغة التجميع 8086'],['machine learning$','Machine Learning','التعلم الآلي'],['deep learning$','Deep Learning','التعلم العميق'],['data mining$','Data mining','التنقيب في البيانات'],['signal processing$','Signal processing','معالجة الإشارات'],['information retrieval$','Information retrieval','استرجاع المعلومات'],['systèmes multi-agents$','Multi-agent systems','الأنظمة متعددة الوكلاء'],
+['master en systèmes','Master in Intelligent Computer Systems','ماستر في الأنظمة المعلوماتية الذكية'],['usthb, alger. mention','USTHB, Algiers. Honors (Très Bien), 17/20 average. Project: causal and multimodal discovery with deep learning in healthcare.','USTHB، الجزائر. تقدير جيد جدًا، معدل 17/20. المشروع: الاكتشاف السببي والمتعدد الوسائط بالتعلم العميق في المجال الصحي.'],
+['instructrice en programmation','Instructor, C programming','مدرّسة برمجة بلغة C'],['algorithmique, fond','Algorithmics, programming fundamentals, memory management and problem solving.','الخوارزميات، أساسيات البرمجة، إدارة الذاكرة وحل المشكلات.'],
+['instructrice en langage','Instructor, machine language & Assembly (8086)','مدرّسة لغة الآلة والتجميع (8086)'],['enseignement de la prog','Teaching low-level programming.','تدريس البرمجة منخفضة المستوى.'],
+['licence en math','Bachelor’s in Mathematics and Computer Science','ليسانس في الرياضيات والإعلام الآلي'],['usthb, alger. projet','USTHB, Algiers. Project: geometric control of a robot manipulator with artificial neural networks.','USTHB، الجزائر. المشروع: التحكم الهندسي في ذراع روبوتية بالشبكات العصبية الاصطناعية.'],
+['13/12/2026 · istanbul, turquie$','13/12/2026 · Istanbul, Turkey','13/12/2026 · إسطنبول، تركيا'],['conférence iceet','ICEET 2026 conference (IEEE)','مؤتمر ICEET 2026 (IEEE)'],['présentation du','Presented the causal and multimodal discovery project with deep learning in healthcare at the 12th International Conference on Engineering and Emerging Technologies.','عرض مشروع الاكتشاف السببي والمتعدد الوسائط بالتعلم العميق في المجال الصحي في المؤتمر الدولي الثاني عشر للهندسة والتقنيات الناشئة.'],
+['tous$','All','الكل'],['recherche d’information$','Information retrieval','استرجاع المعلومات'],['optimisation$','Optimization','التحسين'],['bases de données$','Databases','قواعد البيانات'],
+['prévision de la t','Temperature forecasting and climate analysis in Algeria','التنبؤ بدرجات الحرارة وتحليل المناخ في الجزائر'],['era5-land, 2015','ERA5-Land, 2015 to today. Full pipeline: exploratory analysis, feature engineering, next-month classification (KNN, SVM, Random Forest, AdaBoost) and yearly clustering (K-Means, DBSCAN, AGNES, AutoEncoder).','ERA5-Land من 2015 إلى اليوم. مسار كامل: تحليل استكشافي، هندسة الخصائص، تصنيف حرارة الشهر التالي (KNN، SVM، Random Forest، AdaBoost) وتجميع سنوي (K-Means، DBSCAN، AGNES، AutoEncoder).'],
+['pfe master','Master thesis: causal multimodal discovery in healthcare','مذكرة الماستر: الاكتشاف السببي المتعدد الوسائط في المجال الصحي'],['caractéristiques de','Features from cough, breathing, speech and clinical data; ML and DL classification, multimodal fusion and statistical causality analysis. Presented at ICEET 2026 (IEEE).','خصائص من السعال والتنفس والكلام والبيانات السريرية؛ تصنيف بالتعلم الآلي والعميق، دمج متعدد الوسائط وتحليل إحصائي للسببية. عُرض في ICEET 2026 (IEEE).'],['multimodal$','Multimodal','متعدد الوسائط'],['causalité$','Causality','السببية'],
+['évaluation de sys','Evaluating information retrieval systems','تقييم أنظمة استرجاع المعلومات'],['benchmark medline','MEDLINE benchmark: 1,033 documents, 11 models (vector space, LSI, BIR, BM25, language models), 30 queries evaluated (MAP, nDCG@20) and a Streamlit interface.','مرجع MEDLINE: 1033 وثيقة و11 نموذجًا (الفضاء الشعاعي، LSI، BIR، BM25، نماذج اللغة)، 30 استعلامًا مقيَّمًا (MAP، nDCG@20) وواجهة Streamlit.'],
+['prédiction des feux','Wildfire prediction, Algeria and Tunisia','التنبؤ بحرائق الغابات، الجزائر وتونس'],['données nasa','NASA, FAO and WorldClim data, cleaning, feature engineering, classification (from scratch and Scikit-learn) and clustering (K-Means, DBSCAN, CLARANS).','بيانات NASA وFAO وWorldClim، تنظيف وهندسة الخصائص، تصنيف (من الصفر وبـ Scikit-learn) وتجميع (K-Means، DBSCAN، CLARANS).'],['géodonnées$','Geodata','بيانات جغرافية'],['clustering$','Clustering','التجميع'],
+['pfe licence','Bachelor thesis: intelligent control of a robot','مذكرة الليسانس: التحكم الذكي في ذراع روبوتية'],['modélisation d’un','Modeling a 5-DOF robot; the inverse geometric model is replaced by an MLP neural network.','نمذجة روبوت بخمس درجات حرية؛ استُبدل النموذج الهندسي العكسي بشبكة عصبية MLP.'],['robotique$','Robotics','الروبوتات'],
+['analyse de sentiments','Sentiment analysis on 1.6M tweets','تحليل المشاعر على 1.6 مليون تغريدة'],['préparation d’une','Preparing a massive dataset, feature engineering, training and comparing several classification models.','إعداد قاعدة بيانات ضخمة، هندسة الخصائص، تدريب عدة نماذج تصنيف ومقارنتها.'],['big data$','Big data','بيانات ضخمة'],
+['problème du sac','Multiple knapsack problem (NP-hard)','مسألة الحقيبة المتعددة (NP-صعبة)'],['algorithmes exacts','Exact algorithms (BFS, DFS, A*) versus metaheuristics (genetic, BSO), compared on time, scalability and quality. JavaFX interface.','خوارزميات دقيقة (BFS، DFS، A*) مقابل خوارزميات ميتاهيورستية (جينية، BSO)، مع مقارنة الزمن وقابلية التوسع والجودة. واجهة JavaFX.'],['métaheuristiques$','Metaheuristics','الميتاهيوريستيك'],
+['vision par ordinateur :','Computer vision: detection and position','الرؤية الحاسوبية: الكشف وتحديد الموقع'],['projet d’équipe','Team project: camera calibration, object detection and triangulation with OpenCV for accurate position estimation.','مشروع جماعي: معايرة الكاميرا، كشف الأجسام والتثليث بـ OpenCV لتقدير دقيق للموقع.'],['triangulation$','Triangulation','التثليث'],
+['système multi-agents :','Multi-agent system: auctions and multi-criteria decision','نظام متعدد الوكلاء: المزادات والقرار متعدد المعايير'],['avec jade','With JADE: a seller–buyers auction, then a multi-criteria decision led by a mobile buyer agent migrating between containers and platforms.','باستخدام JADE: مزاد بين بائع ومشترين، ثم قرار متعدد المعايير يقوده وكيل مشترٍ متنقل بين الحاويات والمنصات.'],['agents mobiles$','Mobile agents','وكلاء متنقلون'],
+['gestion bancaire','Banking management, SQL and NoSQL','نظام إدارة بنكي، SQL وNoSQL'],['base hybride','Hybrid database: UML and object-relational modeling, advanced SQL and a document-oriented NoSQL implementation.','قاعدة بيانات هجينة: نمذجة UML وعلائقية-كائنية، SQL متقدم وتنفيذ NoSQL موجّه بالوثائق.'],
+['engagements$','Involvement','المشاركات'],['affiliations$','Affiliations','الانتماءات'],['membre de la cirpa','Member of CIRPA (Canada) and of the International Computing Institute for Quran and Islamic Sciences (USA), which brings Quranic sciences and computing together.','عضوة في CIRPA (كندا) وفي المعهد الدولي للحوسبة في خدمة القرآن الكريم والعلوم الإسلامية (الولايات المتحدة)، الذي يجمع بين العلوم القرآنية والحوسبة.'],
+['cirpa – association','CIRPA – Canadian Association for Institutional Planning and Research (Canada)','CIRPA – الجمعية الكندية للتخطيط والبحث المؤسسي (كندا)'],['international computing','International Computing Institute for Quran and Islamic Sciences (USA), dedicated to bringing Quranic sciences and computing technologies together','المعهد الدولي للحوسبة في خدمة القرآن الكريم والعلوم الإسلامية (الولايات المتحدة)، المخصص للجمع بين العلوم القرآنية وتقنيات الحوسبة'],['bénévolat$','Volunteering','العمل التطوعي'],['accompagnement péd','Tutoring in mathematics and computer science, from school to university level, and co-supervision of final-year projects.','مرافقة تعليمية في الرياضيات والإعلام الآلي، من المدرسي إلى الجامعي، والمشاركة في تأطير مشاريع نهاية الدراسة.'],
+['un projet en ia','Have an AI or data project?','هل لديك مشروع في الذكاء الاصطناعي أو البيانات؟'],['parlons-en','Let’s talk.','لنتحدث.'],['afficher mon email','Show my email','إظهار بريدي الإلكتروني'],['alger, algérie','Algiers, Algeria','الجزائر العاصمة، الجزائر']];
+const X=l=>M.find(e=>e[0]==l+'$');
+function tr(t){if(lang=='fr')return t;const i=lang=='en'?1:2,l=t.toLowerCase();let e=X(l);if(e)return e[i];if(t.includes(' · '))return t.split(' · ').map(s=>{const f=X(s.toLowerCase());return f?f[i]:s}).join(' · ');let b;for(const k of M)if(!k[0].endsWith('$')&&l.startsWith(k[0])&&(!b||k[0].length>b[0].length))b=k;return b?b[i]:t}
+function ap(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const p=n.parentElement;if(!p||/^(SCRIPT|STYLE)$/.test(p.tagName)||p.closest('#ty'))continue;if(n._o===undefined)n._o=n.nodeValue;const t=n._o.trim();if(!t)continue;const r=tr(t);n.nodeValue=n._o.replace(t,()=>r)}}
+function sl(l){lang=l;rt.lang=l;rt.dir=l=='ar'?'rtl':'ltr';document.title=TT[l];document.querySelectorAll('.lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));ap();ci=0;del=false;if(rm)ty.textContent=tr(R[ri]);try{localStorage.setItem('lg',l)}catch(e){}}
+document.querySelectorAll('.lg button').forEach(b=>b.onclick=()=>sl(b.dataset.l));
+// typewriter
+const R=["Ingénieure en intelligence artificielle","Data mining & machine learning","NLP et vision par ordinateur","Systèmes intelligents"],ty=$("#ty");
+let ri=0,ci=0,del=false;(function tick(){const w=tr(R[ri]);if(rm){ty.textContent=w;return}ty.textContent=w.slice(0,ci);if(!del&&ci==w.length){del=true;return setTimeout(tick,1800)}if(del&&ci==0){del=false;ri=(ri+1)%R.length}ci+=del?-1:1;setTimeout(tick,del?28:60)})();
+// theme
+const rt=document.documentElement;let cc={};
+function col(){const s=getComputedStyle(rt);cc={p:s.getPropertyValue("--p").trim(),q:s.getPropertyValue("--p2").trim()}}
+$("#th").onclick=()=>{const dark=getComputedStyle(rt).colorScheme.startsWith("dark");rt.dataset.theme=dark?"light":"dark";setTimeout(col,30)};
+col();
+// neural network canvas
+const cv=$("#net"),cx=cv.getContext("2d");let W,H,N=[],m={x:-999,y:-999};
+function rs(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);const c=Math.min(90,Math.floor(W*H/16000));N=Array.from({length:c},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+addEventListener("resize",rs);addEventListener("pointermove",e=>{m.x=e.clientX;m.y=e.clientY});rs();
+function dr(){cx.clearRect(0,0,W,H);for(const a of N){if(!rm){a.x+=a.vx;a.y+=a.vy}if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;const dm=Math.hypot(a.x-m.x,a.y-m.y);if(dm<140&&!rm){a.x+=(a.x-m.x)*.012;a.y+=(a.y-m.y)*.012}}
+for(let i=0;i<N.length;i++){const a=N[i];cx.fillStyle=cc.p;cx.globalAlpha=.7;cx.beginPath();cx.arc(a.x,a.y,2,0,7);cx.fill();for(let j=i+1;j<N.length;j++){const b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){cx.globalAlpha=(1-d/130)*.35;cx.strokeStyle=cc.q;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+const dm=Math.hypot(a.x-m.x,a.y-m.y);if(dm<170){cx.globalAlpha=(1-dm/170)*.7;cx.strokeStyle=cc.p;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(m.x,m.y);cx.stroke()}}
+cx.globalAlpha=1;if(!rm)requestAnimationFrame(dr)}
+dr();
+$("#em").onclick=e=>{const a=document.createElement("a"),m=["maissa.sayoud","gmail.com"].join("@");a.className="btn pri";a.href="mailto:"+m;a.textContent=m;e.currentTarget.replaceWith(a);a.focus()};
+{let q=null;try{q=localStorage.getItem('lg')}catch(e){}const n=(navigator.language||'').slice(0,2);sl(['fr','en','ar'].includes(q)?q:n=='ar'?'ar':n=='en'?'en':'fr')}
+let dl=null;try{claude.use("downloads").then(x=>dl=x,()=>{})}catch(e){}
+document.querySelectorAll("[data-cv]").forEach(a=>a.onclick=async e=>{if(!dl)return;e.preventDefault();try{const b=await(await fetch(a.getAttribute("href"))).blob();await dl.save({filename:"CV_Maissa_Sayoud.pdf",data:b})}catch(x){}});
+</script>
+</body>
+</html>
